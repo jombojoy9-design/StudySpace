@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - StudySpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="planner-page">
+
+    <h1>AI Assistant</h1>
+
+    <input
+        type="text"
+        id="question"
+        placeholder="Ask a study question">
+
+    <br><br>
+
+    <button onclick="getAnswer()" class="hero-btn">
+        Ask AI
+    </button>
+
+    <h2 id="answer"></h2>
+
+    <a href="index.html" class="hero-btn">
+        Back to Home
+    </a>
+
+</section>
+
+<script>
+
+function getAnswer(){
+
+    let question =
+        document.getElementById("question").value.toLowerCase();
+
+    let answer = "";
+
+    if(question.includes("focus")){
+        answer = "Study in a quiet place and use a timer.";
+    }
+
+    else if(question.includes("exam")){
+        answer = "Review your notes daily and practice past questions.";
+    }
+
+    else if(question.includes("time")){
+        answer = "Create a study schedule and prioritize important tasks.";
+    }
+
+    else{
+        answer = "Stay consistent and take regular breaks while studying.";
+    }
+
+    document.getElementById("answer").innerHTML = answer;
+}
+
+</script>
+
+</body>
+</html>

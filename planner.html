@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner - StudySpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="planner-page">
+
+    <h1>Study Planner</h1>
+
+    <form id="plannerForm">
+
+        <input type="text"
+               id="subject"
+               placeholder="Enter Subject"
+               required>
+
+        <input type="date"
+               id="date"
+               required>
+
+        <input type="time"
+               id="time"
+               required>
+
+        <button type="submit" class="hero-btn">
+            Add Plan
+        </button>
+
+    </form>
+
+    <div id="plans"></div>
+
+    <br>
+
+    <a href="index.html" class="hero-btn">
+        Back to Home
+    </a>
+
+</section>
+
+<script>
+const form = document.getElementById("plannerForm");
+const plans = document.getElementById("plans");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const subject = document.getElementById("subject").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+
+    const plan = document.createElement("p");
+
+    plan.innerHTML =
+        "📚 " + subject +
+        " | " + date +
+        " | " + time;
+
+    plans.appendChild(plan);
+
+    form.reset();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracker - StudySpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="planner-page">
+
+    <h1>Progress Tracker</h1>
+
+    <input type="number"
+           id="progressInput"
+           placeholder="Enter Progress Percentage">
+
+    <br><br>
+
+    <button onclick="updateProgress()" class="hero-btn">
+        Update Progress
+    </button>
+
+    <h2 id="progressDisplay">0%</h2>
+
+    <a href="index.html" class="hero-btn">
+        Back to Home
+    </a>
+
+</section>
+
+<script>
+
+function updateProgress(){
+
+    let progress =
+        document.getElementById("progressInput").value;
+
+    document.getElementById("progressDisplay").innerHTML =
+        progress + "%";
+
+}
+
+</script>
+
+</body>
+</html>

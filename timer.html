@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Timer - StudySpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="login-page">
+
+    <h1>Focus Timer</h1>
+
+    <h2 id="timer">25:00</h2>
+
+    <button onclick="startTimer()" class="hero-btn">
+        Start Timer
+    </button>
+
+    <br><br>
+
+    <a href="index.html" class="hero-btn">
+        Back to Home
+    </a>
+
+</section>
+
+<script>
+let time = 1500;
+
+function startTimer() {
+    let countdown = setInterval(function() {
+
+        let minutes = Math.floor(time / 60);
+        let seconds = time % 60;
+
+        document.getElementById("timer").innerHTML =
+            minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+
+        time--;
+
+        if(time < 0){
+            clearInterval(countdown);
+            alert("Focus session completed!");
+        }
+
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
